@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI RPL — Arsip & Kenangan Kelas</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Fraunces (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tags/Meta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F6F2EA',
+                        stonewarm: '#ECE6D9',
+                        ink: '#1E2421',
+                        forest: '#1F4E3D',
+                        terracotta: '#D95D39',
+                        mustard: '#E8A838',
+                    },
+                    boxShadow: {
+                        zine: '4px 4px 0px #1E2421',
+                        'zine-lg': '6px 6px 0px #1E2421',
+                        'zine-sm': '2px 2px 0px #1E2421',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F6F2EA;
+            background-image: radial-gradient(#d5ccb8 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: #1E2421;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .zine-card {
+            background: #FFFFFF;
+            border: 2px solid #1E2421;
+            box-shadow: 4px 4px 0px #1E2421;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .zine-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #1E2421;
+        }
+        .zine-btn {
+            border: 2px solid #1E2421;
+            box-shadow: 3px 3px 0px #1E2421;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+        .zine-btn:hover:not(:disabled) {
+            transform: translate(-1.5px, -1.5px);
+            box-shadow: 4.5px 4.5px 0px #1E2421;
+        }
+        .zine-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1E2421;
+        }
+        .zine-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .polaroid-card {
+            background: #FFFFFF;
+            border: 2px solid #1E2421;
+            box-shadow: 5px 5px 0px #1E2421;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+        .polaroid-card:nth-child(odd) { transform: rotate(-1.6deg); }
+        .polaroid-card:nth-child(even) { transform: rotate(1.4deg); }
+        .polaroid-card:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02);
+            box-shadow: 8px 8px 0px #1E2421;
+            z-index: 10;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover { animation-play-state: paused; }
+        .pill-active {
+            background-color: #1F4E3D !important;
+            color: #F6F2EA !important;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 72px;
+            height: 22px;
+            background: rgba(232, 168, 56, 0.72);
+            border: 1px dashed rgba(30, 36, 33, 0.35);
+            z-index: 5;
+        }
+    </style>
+</head>
+<body class="selection:bg-mustard selection:text-ink">
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-lg bg-forest text-paper border-2 border-ink shadow-zine-sm flex items-center justify-center font-mono font-bold text-sm group-hover:-rotate-6 transition-transform">XI</span>
+                    <div class="leading-tight">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-ink block">XI RPL</span>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-terracotta font-bold">Arsip Kelas</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-1 text-xs font-bold uppercase tracking-wider">
+                    <a href="#tentang" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors">Tentang</a>
+                    <a href="#instagram" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        IG
+                    </a>
+                    <a href="#tiktok" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        TikTok
+                    </a>
+                    <a href="#struktur" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors">Struktur</a>
+                    <a href="#anggota" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors">Anggota</a>
+                    <a href="#gallery" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors">Galeri</a>
+                    <a href="#prestasi" class="px-3 py-2 rounded-lg hover:bg-stonewarm transition-colors">Prestasi</a>
+                    <button id="nav-admin-btn" type="button" class="px-3 py-2 rounded-lg bg-mustard text-ink zine-btn text-[11px]">Admin</button>
+                    <a href="#instagram" class="ml-1 px-3.5 py-2 rounded-lg bg-terracotta text-paper zine-btn text-[11px]">@xi.cellencerpl</a>
+                </nav>
+
+                <div class="flex md:hidden items-center gap-2">
+                    <button id="mobile-admin-btn" type="button" class="px-3 py-1.5 rounded-lg bg-mustard text-ink font-mono text-xs font-bold zine-btn">Admin</button>
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="p-2 rounded-lg bg-white zine-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-stonewarm border-t-2 border-ink px-4 py-3 space-y-1.5 text-sm font-bold">
+            <a href="#tentang" class="block px-3 py-2 rounded-lg hover:bg-paper">Tentang</a>
+            <a href="#instagram" class="block px-3 py-2 rounded-lg hover:bg-paper">Instagram Kelas</a>
+            <a href="#tiktok" class="block px-3 py-2 rounded-lg hover:bg-paper">TikTok Kelas</a>
+            <a href="#struktur" class="block px-3 py-2 rounded-lg hover:bg-paper">Struktur Kelas</a>
+            <a href="#anggota" class="block px-3 py-2 rounded-lg hover:bg-paper">Daftar Anggota</a>
+            <a href="#gallery" class="block px-3 py-2 rounded-lg hover:bg-paper">Galeri Kenangan</a>
+            <a href="#prestasi" class="block px-3 py-2 rounded-lg hover:bg-paper">Prestasi & Karya</a>
+        </div>
+    </header>
+
+    <!-- HALAMAN DASHBOARD ADMIN -->
+    <section id="admin-page-view" class="hidden min-h-screen py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="zine-card rounded-2xl bg-white overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5 bg-forest text-paper border-b-2 border-ink">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded bg-mustard text-ink border border-ink font-mono text-[11px] font-bold uppercase">Admin Page</span>
+                        <span id="admin-active-email" class="font-mono text-xs text-paper/85">admin@xirpl.sch.id</span>
+                    </div>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Dashboard Admin XI RPL</h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="admin-reset-btn" type="button" class="px-4 py-2 rounded-xl bg-terracotta text-paper font-mono text-xs font-bold zine-btn">Reset Default</button>
+                    <button id="back-to-class-btn" type="button" class="px-4 py-2 rounded-xl bg-mustard text-ink font-mono text-xs font-bold zine-btn">← Kembali ke Web Kelas</button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 px-6 py-3.5 bg-stonewarm border-b-2 border-ink font-mono text-xs font-bold">
+                <button type="button" data-admin-tab="teks" class="admin-tab-btn pill-active px-4 py-2 rounded-lg bg-white text-ink zine-btn">1. Edit Teks</button>
+                <button type="button" data-admin-tab="galeri" class="admin-tab-btn px-4 py-2 rounded-lg bg-white text-ink zine-btn">2. Kelola Galeri Foto</button>
+                <button type="button" data-admin-tab="siswa" class="admin-tab-btn px-4 py-2 rounded-lg bg-white text-ink zine-btn">3. Edit Siswa</button>
+            </div>
+
+            <div id="admin-status-msg" class="hidden mx-6 mt-5 px-4 py-3 rounded-xl bg-mustard/40 border-2 border-ink font-mono text-xs font-bold text-ink"></div>
+
+            <div class="p-6 space-y-6 bg-paper/60">
+                <!-- TAB 1: EDIT TEKS -->
+                <div id="admin-tab-teks" class="admin-tab-panel space-y-4">
+                    <form id="admin-text-form" class="zine-card rounded-2xl p-5 sm:p-6 bg-white grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Judul Hero</label>
+                            <input id="edit-hero-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Subjudul / Deskripsi Hero</label>
+                            <textarea id="edit-hero-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Nama / Handle TikTok</label>
+                            <input id="edit-tiktok-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Bio / Deskripsi TikTok</label>
+                            <input id="edit-tiktok-bio" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Nama / Handle Instagram</label>
+                            <input id="edit-ig-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Bio Instagram</label>
+                            <input id="edit-ig-bio" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                        </div>
+                        <div class="md:col-span-2 pt-2">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-forest text-paper font-bold text-xs uppercase tracking-wider zine-btn">Simpan Perubahan Teks</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: KELOLA GALERI -->
+                <div id="admin-tab-galeri" class="admin-tab-panel hidden space-y-6">
+                    <form id="admin-gallery-form" class="zine-card rounded-2xl p-5 sm:p-6 bg-white space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 id="gallery-form-heading" class="font-display font-bold text-xl text-ink">Tambah Foto ke Galeri</h4>
+                            <button id="gallery-cancel-edit" type="button" class="hidden font-mono text-xs font-bold text-terracotta underline">Batal Edit</button>
+                        </div>
+                        <input id="edit-gallery-index" type="hidden" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Judul Foto</label>
+                                <input id="edit-gallery-title" type="text" placeholder="Contoh: Praktik Lab RPL" class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink text-sm" required>
+                            </div>
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Kategori</label>
+                                <select id="edit-gallery-cat" class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink text-sm font-bold">
+                                    <option value="Momen">Momen</option>
+                                    <option value="Praktik">Praktik</option>
+                                    <option value="Kelas">Kelas</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Path Gambar (assets/images/...)</label>
+                                <input id="edit-gallery-path" type="text" placeholder="assets/images/kenangan7.jpeg" class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase text-ink mb-1">Atau Upload File Foto</label>
+                                <input id="edit-gallery-file" type="file" accept="image/*" class="w-full px-3 py-1.5 rounded-xl bg-paper border-2 border-ink font-mono text-xs">
+                            </div>
+                        </div>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-forest text-paper font-bold text-xs uppercase tracking-wider zine-btn">Simpan Foto Galeri</button>
+                    </form>
+
+                    <div>
+                        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-ink mb-3">Daftar Foto Galeri (<span id="admin-gallery-count">0</span>)</h4>
+                        <div id="admin-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EDIT SISWA & JABATAN PENGURUS -->
+                <div id="admin-tab-siswa" class="admin-tab-panel hidden space-y-4">
+                    <p class="text-xs text-ink/75">Ubah nama, username, <strong>jabatan (Ketua Kelas, Wakil Ketua, Sekretaris 1 &amp; 2, Bendahara 1 &amp; 2)</strong>, foto profil, dan bio siswa. Perubahan jabatan otomatis memperbarui bagian <strong>Struktur Kelas</strong>.</p>
+                    <div id="admin-student-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="public-main-content">
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-mustard text-ink border-2 border-ink shadow-zine-sm -rotate-1">Angkatan 2025</span>
+                        <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-white text-forest border-2 border-ink shadow-zine-sm rotate-1">25 Siswa</span>
+                        <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-forest text-paper border-2 border-ink shadow-zine-sm">RPL Solid</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[1.03] tracking-tight text-ink">
+                        Buku Kenangan <br>
+                        <span class="italic text-terracotta">Kelas XI RPL</span>
+                    </h1>
+
+                    <p id="hero-subtitle" class="text-base sm:text-lg text-ink/80 max-w-xl leading-relaxed">
+                        Bukan cuma soal baris kode dan tugas deadline. Ini adalah rumah kecil tempat kita menyimpan foto konyol, cerita receh, video TikTok kelas, dan perjalanan tumbuh bareng selama di SMK.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#gallery" class="px-6 py-3 rounded-xl bg-forest text-paper font-bold text-sm zine-btn inline-flex items-center gap-2">
+                            Buka Galeri Polaroid
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="#tiktok" class="px-6 py-3 rounded-xl bg-white text-ink font-bold text-sm zine-btn inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            TikTok Kelas
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="polaroid-card rounded-xl p-3 sm:p-4 pb-6 w-full max-w-md relative bg-white">
+                        <div class="tape"></div>
+                        <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border-2 border-ink bg-stonewarm">
+                            <img src="assets/images/kelas.jpeg" alt="Foto Bersama XI RPL" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('XI RPL 2026', '#1F4E3D', 'FOTO KELAS');">
+                        </div>
+                        <div class="mt-4 flex items-center justify-between px-1">
+                            <div>
+                                <p class="font-display font-bold text-lg text-ink leading-tight">Keluarga Besar XI RPL</p>
+                                <p class="font-mono text-xs text-ink/60">Satu kelas, seribu cerita.</p>
+                            </div>
+                            <span class="font-mono text-xs font-bold bg-stonewarm px-2.5 py-1 rounded border border-ink">#01</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE TICKER -->
+        <div class="bg-forest text-paper border-y-2 border-ink py-3 overflow-hidden select-none">
+            <div class="animate-marquee font-mono text-xs sm:text-sm font-bold tracking-widest uppercase">
+                <span class="mx-6">XI RPL • NGODING BARENG • NONTON BARENG • SOLID TANPA BATAS • @xi.cellencerpl</span>
+                <span class="mx-6 text-mustard">★</span>
+                <span class="mx-6">XI RPL • NGODING BARENG • NONTON BARENG • SOLID TANPA BATAS • @xi.cellencerpl</span>
+                <span class="mx-6 text-mustard">★</span>
+                <span class="mx-6">XI RPL • NGODING BARENG • NONTON BARENG • SOLID TANPA BATAS • @xi.cellencerpl</span>
+                <span class="mx-6 text-mustard">★</span>
+                <span class="mx-6">XI RPL • NGODING BARENG • NONTON BARENG • SOLID TANPA BATAS • @xi.cellencerpl</span>
+                <span class="mx-6 text-mustard">★</span>
+            </div>
+        </div>
+
+        <!-- 3. TENTANG SECTION -->
+        <section id="tentang" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-7 zine-card rounded-2xl p-7 sm:p-9 bg-white flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">01 / Tentang Kami</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2 mb-4 text-ink">Belajar, Bercanda, dan Tumbuh Bareng.</h2>
+                        <p class="text-ink/80 leading-relaxed mb-4">Di kelas XI Rekayasa Perangkat Lunak, hari-hari kita diisi dengan layar penuh kode, tawa saat ada <em>error</em> yang nggak ketemu, sampai riuhnya obrolan di jam istirahat. Website ini dibuat agar semua kenangan tersebut tetap hidup dan bisa dibuka kapan saja.</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-6 pt-6 border-t-2 border-dashed border-ink/20">
+                        <div class="bg-stonewarm rounded-xl p-3.5 border-2 border-ink text-center">
+                            <span class="font-display font-extrabold text-3xl sm:text-4xl text-forest block">25</span>
+                            <span class="font-mono text-[11px] font-bold uppercase text-ink/70">Siswa</span>
+                        </div>
+                        <div class="bg-stonewarm rounded-xl p-3.5 border-2 border-ink text-center">
+                            <span class="font-display font-extrabold text-3xl sm:text-4xl text-terracotta block">1</span>
+                            <span class="font-mono text-[11px] font-bold uppercase text-ink/70">Wali Kelas</span>
+                        </div>
+                        <div class="bg-stonewarm rounded-xl p-3.5 border-2 border-ink text-center">
+                            <span class="font-display font-extrabold text-3xl sm:text-4xl text-mustard drop-shadow-[1px_1px_0_#1E2421] block">∞</span>
+                            <span class="font-mono text-[11px] font-bold uppercase text-ink/70">Kenangan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 zine-card rounded-2xl p-4 bg-stonewarm flex flex-col">
+                    <div class="flex-1 overflow-hidden rounded-xl border-2 border-ink min-h-[240px]">
+                        <img src="assets/images/xi_rpl.jpeg" alt="Kebersamaan XI RPL" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='assets/images/kelas.jpg';">
+                    </div>
+                    <p class="font-mono text-xs text-center font-bold mt-3 text-ink/70">Arsip Foto — Formasi XI RPL</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TIKTOK KELAS SECTION -->
+        <section id="tiktok" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">02 / Social Feed</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-ink flex items-center gap-3">
+                        TikTok Kelas
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-ink text-paper shadow-zine-sm">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </span>
+                    </h2>
+                    <p id="tiktok-desc" class="text-sm sm:text-base text-ink/75 mt-2">
+                        WELCOME! 🏫SMK NEGERI PASIRIAN • <span class="font-mono font-bold text-forest">@xi.cellencerpl</span>.
+                    </p>
+                </div>
+
+                <a href="https://www.tiktok.com/@xi.cellencerpl" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-ink text-paper font-bold text-xs uppercase tracking-wider zine-btn inline-flex items-center gap-2 self-start md:self-auto">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    Follow @xi.cellencerpl
+                </a>
+            </div>
+
+            <div class="zine-card rounded-2xl p-6 sm:p-8 bg-white flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full p-1 bg-mustard border-2 border-ink shadow-zine-sm">
+                    <div class="w-full h-full rounded-full overflow-hidden border-2 border-ink bg-stonewarm">
+                        <img src="assets/images/tiktok.png" alt="Profil TikTok XI.ERPEEL" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('XR', '#1E2421', 'TT');">
+                    </div>
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 justify-center md:justify-start mb-3">
+                        <h3 id="tiktok-profile-name" class="font-display font-extrabold text-2xl text-ink">XI.ERPEEL | xi.cellencerpl</h3>
+                        <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-stonewarm border border-ink text-forest self-center">Akun TikTok Kelas</span>
+                    </div>
+                    <div class="flex items-center justify-center md:justify-start gap-6 sm:gap-8 font-mono text-xs sm:text-sm mb-3">
+                        <div><span class="font-bold text-ink text-base">28</span> <span class="text-ink/70">Mengikuti</span></div>
+                        <div><span class="font-bold text-ink text-base">64</span> <span class="text-ink/70">Pengikut</span></div>
+                        <div><span class="font-bold text-ink text-base">1502</span> <span class="text-ink/70">Suka</span></div>
+                    </div>
+                    <p id="tiktok-profile-bio" class="text-sm text-ink/80 max-w-xl leading-relaxed mx-auto md:mx-0">WELCOME! 🏫SMK NEGERI PASIRIAN • 25 people — hidup dengan jiwa yang bebas</p>
+                </div>
+            </div>
+            <div id="tiktok-grid" class="hidden"></div>
+        </section>
+
+        <!-- 4B. INSTAGRAM KELAS SECTION -->
+        <section id="instagram" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">02B / Scrapbook Sosial</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-ink flex items-center gap-3">
+                        Instagram Kelas
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-terracotta text-paper border-2 border-ink shadow-zine-sm">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-ink/75 mt-2">
+                        Part of SMK Negeri Pasirian • <span id="ig-handle-inline" class="font-mono font-bold text-forest">@xi.cellencerpl</span>.
+                    </p>
+                </div>
+
+                <a id="ig-follow-link" href="https://www.instagram.com/xi.cellencerpl/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-terracotta text-paper font-bold text-xs uppercase tracking-wider zine-btn inline-flex items-center gap-2 self-start md:self-auto">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Ikuti di Instagram
+                </a>
+            </div>
+
+            <div class="zine-card rounded-2xl p-6 sm:p-8 bg-white flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full p-1 bg-mustard border-2 border-ink shadow-zine-sm">
+                    <div class="w-full h-full rounded-full overflow-hidden border-2 border-ink bg-stonewarm">
+                        <img src="assets/images/ig.png" alt="Profil Instagram xi.cellencerpl" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('RPL', '#1F4E3D', 'IG');">
+                    </div>
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 justify-center md:justify-start mb-3">
+                        <h3 id="ig-profile-name" class="font-display font-extrabold text-2xl text-ink">@xi.cellencerpl</h3>
+                        <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-stonewarm border border-ink text-forest self-center">XI.RPL</span>
+                    </div>
+                    <div class="flex items-center justify-center md:justify-start gap-6 sm:gap-8 font-mono text-xs sm:text-sm mb-3">
+                        <div><span class="font-bold text-ink text-base">0</span> <span class="text-ink/70">Kiriman</span></div>
+                        <div><span class="font-bold text-ink text-base">52</span> <span class="text-ink/70">Pengikut</span></div>
+                        <div><span class="font-bold text-ink text-base">32</span> <span class="text-ink/70">Diikuti</span></div>
+                    </div>
+                    <p id="ig-profile-bio" class="text-sm text-ink/80 max-w-xl leading-relaxed mx-auto md:mx-0">Part of SMK Negeri Pasirian • portofolio-xi-rpl.vercel.app</p>
+                </div>
+            </div>
+            <div id="ig-grid" class="hidden"></div>
+        </section>
+
+        <!-- 5. STRUKTUR KELAS SECTION -->
+        <section id="struktur" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">03 / Organigram</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-ink">Struktur Kelas</h2>
+                <p class="text-sm sm:text-base text-ink/75 mt-2">Tim yang selalu jadi garda terdepan urusan kelas, kas, absen, dan agenda bareng.</p>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <!-- Wali Kelas -->
+                <div class="zine-card rounded-2xl p-5 bg-forest text-paper w-64 sm:w-72 text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border-2 border-paper mb-2.5 bg-stonewarm">
+                        <img src="assets/images/bu_mala.jpeg" alt="Bu Mala" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('Bu Mala', '#D95D39');">
+                    </div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-mustard">Wali Kelas</span>
+                    <h3 class="font-display font-bold text-xl mt-0.5">Bu Mala</h3>
+                </div>
+
+                <div class="w-0.5 h-8 bg-ink"></div>
+                <div class="hidden sm:block w-64 h-0.5 bg-ink"></div>
+
+                <!-- Ketua & Wakil -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-12 mt-0 sm:mt-4">
+                    <div class="zine-card rounded-2xl p-4 bg-white w-56 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full overflow-hidden border-2 border-ink mb-2">
+                            <img id="org-ketua-img" src="assets/images/aldy.jpeg" alt="Ketua Kelas" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('Aldy', '#1F4E3D');">
+                        </div>
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-terracotta">Ketua Kelas</span>
+                        <h3 id="org-ketua" class="font-display font-bold text-lg text-ink">Aldy</h3>
+                    </div>
+                    <div class="zine-card rounded-2xl p-4 bg-white w-56 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full overflow-hidden border-2 border-ink mb-2">
+                            <img id="org-wakil-img" src="assets/images/fais.jpeg" alt="Wakil Ketua" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('Fais', '#E8A838');">
+                        </div>
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-terracotta">Wakil Ketua</span>
+                        <h3 id="org-wakil" class="font-display font-bold text-lg text-ink">Fais</h3>
+                    </div>
+                </div>
+
+                <div class="w-0.5 h-8 bg-ink"></div>
+                <div class="hidden lg:block w-[720px] h-0.5 bg-ink"></div>
+
+                <!-- Sekretaris & Bendahara -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
+                    <div class="zine-card rounded-2xl p-4 bg-stonewarm w-56 text-center">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-forest">Sekretaris 1</span>
+                        <h3 id="org-sekretaris-1" class="font-display font-bold text-lg text-ink mt-1">Izzaty</h3>
+                    </div>
+                    <div class="zine-card rounded-2xl p-4 bg-stonewarm w-56 text-center">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-forest">Sekretaris 2</span>
+                        <h3 id="org-sekretaris-2" class="font-display font-bold text-lg text-ink mt-1">Navisa</h3>
+                    </div>
+                    <div class="zine-card rounded-2xl p-4 bg-mustard/40 w-56 text-center">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">Bendahara 1</span>
+                        <h3 id="org-bendahara-1" class="font-display font-bold text-lg text-ink mt-1">Olivia</h3>
+                    </div>
+                    <div class="zine-card rounded-2xl p-4 bg-mustard/40 w-56 text-center">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">Bendahara 2</span>
+                        <h3 id="org-bendahara-2" class="font-display font-bold text-lg text-ink mt-1">Risky</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ANGGOTA KELAS SECTION -->
+        <section id="anggota" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">04 / Direktori Siswa</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-ink">Anggota Kelas</h2>
+                    <p class="text-sm text-ink/75 mt-1">Klik kartu siswa untuk melihat profil singkatnya.</p>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <input id="search-anggota" type="text" placeholder="Cari nama atau username..." class="w-full px-4 py-2.5 pl-10 rounded-xl bg-white border-2 border-ink shadow-zine-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                    <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <div id="anggota-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="anggota-pagination" class="mt-8 flex flex-wrap items-center justify-center gap-2"></div>
+        </section>
+
+        <!-- 7. GALLERY KENANGAN -->
+        <section id="gallery" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">05 / Scrapbook</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-ink">Galeri Kenangan</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button type="button" data-filter="Semua" class="pill-active px-4 py-1.5 rounded-full bg-white text-ink font-mono text-xs font-bold zine-btn">Semua</button>
+                    <button type="button" data-filter="Momen" class="px-4 py-1.5 rounded-full bg-white text-ink font-mono text-xs font-bold zine-btn">Momen</button>
+                    <button type="button" data-filter="Praktik" class="px-4 py-1.5 rounded-full bg-white text-ink font-mono text-xs font-bold zine-btn">Praktik</button>
+                    <button type="button" data-filter="Kelas" class="px-4 py-1.5 rounded-full bg-white text-ink font-mono text-xs font-bold zine-btn">Kelas</button>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <div id="gallery-pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2"></div>
+        </section>
+
+        <!-- 8. PRESTASI & KARYA -->
+        <section id="prestasi" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">06 / Arsip Karya</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-ink">Prestasi & Karya</h2>
+                <p class="text-sm sm:text-base text-ink/75 mt-2">Catatan kecil dari hal-hal keren yang pernah kita bangun bersama.</p>
+            </div>
+
+            <div id="prestasi-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div id="prestasi-pagination" class="mt-8 flex flex-wrap items-center justify-center gap-2"></div>
+        </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer id="public-footer" class="bg-forest text-paper border-t-2 border-ink pt-14 pb-8 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-paper/20">
+                <div class="md:col-span-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-lg bg-mustard text-ink border-2 border-ink flex items-center justify-center font-mono font-bold text-sm">XI</span>
+                        <span class="font-display font-extrabold text-2xl tracking-tight">XI RPL</span>
+                    </div>
+                    <p class="text-sm text-paper/80 max-w-md leading-relaxed italic">"Di sekolah kita belajar teori dan baris kode, tapi di kelas ini kita belajar tentang tawa, kerja sama, dan arti punya rumah kedua."</p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 text-sm">
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-mustard mb-3">Navigasi</h4>
+                    <ul class="space-y-1.5 text-paper/85">
+                        <li><a href="#tentang" class="hover:text-mustard transition-colors">Tentang Kelas</a></li>
+                        <li><a href="#instagram" class="hover:text-mustard transition-colors">Instagram @xi.cellencerpl</a></li>
+                        <li><a href="#tiktok" class="hover:text-mustard transition-colors">TikTok @xi.cellencerpl</a></li>
+                        <li><a href="#anggota" class="hover:text-mustard transition-colors">Daftar Anggota</a></li>
+                        <li><a href="#gallery" class="hover:text-mustard transition-colors">Galeri Kenangan</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 text-sm">
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-mustard mb-3">Ikuti Kami</h4>
+                    <div class="flex flex-col items-start gap-2.5">
+                        <a href="https://www.instagram.com/xi.cellencerpl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-terracotta text-paper font-bold text-xs zine-btn">Instagram @xi.cellencerpl</a>
+                        <a href="https://www.tiktok.com/@xi.cellencerpl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper text-ink font-bold text-xs zine-btn">TikTok @xi.cellencerpl</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-paper/70">
+                <p>© 2026 XI RPL — Dibuat dengan kebersamaan.</p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="footer-admin-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-mustard text-ink font-bold zine-btn">Admin</button>
+                    <button id="back-to-top" type="button" class="px-3.5 py-1.5 rounded-lg bg-paper text-ink font-bold zine-btn">Kembali ke Atas ↑</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ADMIN BTN -->
+    <button id="floating-admin-btn" type="button" aria-label="Login Admin" class="fixed bottom-5 right-5 z-[90] px-4 py-2.5 rounded-xl bg-mustard text-ink font-mono text-xs font-bold zine-btn inline-flex items-center gap-2">
+        <span>Admin</span>
+    </button>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="zine-card rounded-2xl bg-paper max-w-sm w-full p-6 animate-pop relative">
+            <button id="admin-pin-close" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-stonewarm border-2 border-ink font-bold text-sm flex items-center justify-center hover:bg-mustard transition-colors">×</button>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-mustard border border-ink text-ink">Akses Pengurus</span>
+            <h3 class="font-display font-extrabold text-2xl text-ink mt-2">Login Admin XI RPL</h3>
+            <p class="text-xs text-ink/75 mt-1 leading-relaxed">Masukkan email dan password pengurus untuk membuka dashboard.</p>
+            <form id="admin-pin-form" class="mt-4 space-y-3" autocomplete="off">
+                <div>
+                    <label for="admin-email-input" class="block font-mono text-xs font-bold uppercase text-ink mb-1">Email Admin</label>
+                    <input id="admin-email-input" type="sebelasrpl@gmail.com" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-ink font-mono text-xs sm:text-sm font-bold" required>
+                </div>
+                <div>
+                    <label for="admin-pin-input" class="block font-mono text-xs font-bold uppercase text-ink mb-1">Password</label>
+                    <input id="admin-pin-input" type="blackmamba81" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-ink font-mono text-xs sm:text-sm font-bold" required>
+                </div>
+                <p id="admin-pin-error" class="hidden font-mono text-xs font-bold text-terracotta">Email dan password wajib diisi dengan benar.</p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-forest text-paper font-bold text-xs uppercase tracking-wider zine-btn">Masuk ke Dashboard Admin</button>
+            </form>
+        </div>
+    </div> 
+    
+    <!-- MODAL DETAIL SISWA -->
+    <div id="student-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="zine-card rounded-2xl bg-paper max-w-sm w-full overflow-hidden animate-pop relative p-6 text-center">
+            <button id="student-modal-close" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-stonewarm border-2 border-ink font-bold text-sm flex items-center justify-center hover:bg-mustard transition-colors">×</button>
+            <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-ink shadow-zine-sm bg-stonewarm mb-3">
+                <img id="modal-student-img" src="" alt="Foto Siswa" class="w-full h-full object-cover">
+            </div>
+            <span id="modal-student-absen" class="font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-mustard border border-ink text-ink">Absen #01</span>
+            <h3 id="modal-student-name" class="font-display font-extrabold text-2xl text-ink mt-2">Nama Siswa</h3>
+            <p id="modal-student-user" class="font-mono text-xs font-bold text-forest">@username</p>
+            <p id="modal-student-role" class="text-xs font-bold uppercase tracking-wider text-terracotta mt-1">Anggota XI RPL</p>
+            <div class="mt-4 pt-4 border-t-2 border-dashed border-ink/20">
+                <p id="modal-student-quote" class="text-sm italic text-ink/80">"Quote"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX GALERI -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="max-w-3xl w-full animate-pop">
+            <div class="flex items-center justify-between mb-3">
+                <span id="lightbox-title" class="font-display font-bold text-lg text-paper">Judul Foto</span>
+                <button id="lightbox-close" type="button" class="px-3.5 py-1.5 rounded-lg bg-mustard text-ink font-mono text-xs font-bold zine-btn">TUTUP ×</button>
+            </div>
+            <div class="bg-paper p-3 rounded-xl border-2 border-ink shadow-zine-lg">
+                <img id="lightbox-img" src="" alt="Foto Penuh" class="w-full max-h-[75vh] object-contain rounded-lg border border-ink/20">
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const STORAGE_KEY = 'xi_rpl_admin_data_v3';
+        const DEFAULT_ADMIN_EMAIL = 'sebelasrpl@gmail.com';
+        const DEFAULT_ADMIN_PASS = 'iwan_rpl';
+
+        const ROLE_OPTIONS = [
+            'Anggota XI RPL',
+            'Ketua Kelas',
+            'Wakil Ketua',
+            'Sekretaris 1',
+            'Sekretaris 2',
+            'Bendahara 1',
+            'Bendahara 2'
+        ];
+
+        function createAvatarSVG(name, bgColor = '#1F4E3D', subtext = '') {
+            const parts = name.trim().split(' ');
+            const initials = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                <rect width="240" height="240" fill="${bgColor}"/>
+                <text x="120" y="${subtext ? '115' : '136'}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="68" font-weight="800" fill="#F6F2EA">${initials}</text>
+                ${subtext ? `<text x="120" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#E8A838">${subtext}</text>` : ''}
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const defaultTexts = {
+            heroTitleLine1: 'Buku Kenangan',
+            heroTitleAccent: 'Kelas XI RPL',
+            heroSubtitle: 'Bukan cuma soal baris kode dan tugas deadline. Ini adalah rumah kecil tempat kita menyimpan foto konyol, cerita receh, video TikTok kelas, dan perjalanan tumbuh bareng selama di SMK.',
+            tiktokName: 'XI.ERPEEL | xi.cellencerpl',
+            tiktokBio: 'WELCOME! 🏫SMK NEGERI PASIRIAN • 25 people — hidup dengan jiwa yang bebas',
+            igName: '@xi.cellencerpl',
+            igBio: 'Part of SMK Negeri Pasirian • portofolio-xi-rpl.vercel.app'
+        };
+
+        const defaultAnggotaData = [
+            { name: 'Afandi', username: '@afandi_rpl', role: 'Anggota XI RPL', quote: 'Jaga kekompakan, jangan lupa tugas.', img: 'assets/images/afandi.jpeg' },
+            { name: 'Aril', username: '@aril_xirpl', role: 'Anggota XI RPL', quote: 'Santai tapi tetap jalan terus.', img: 'assets/images/pret.jpeg' },
+            { name: 'Ajes', username: '@ajes.xirpl', role: 'Ketua Kelas', quote: 'Error itu biasa, pantang menyerah.', img: 'assets/images/ajes.jpeg' },
+            { name: 'Michael', username: '@michael_xirpl', role: 'Anggota XI RPL', quote: 'Keep simple, keep building.', img: 'assets/images/michael.jpeg' },
+            { name: 'Fais', username: '@fais_rpl', role: 'Anggota XI RPL', quote: 'Satu kelas, satu tujuan.', img: 'assets/images/fais.jpeg' },
+            { name: 'Dika', username: '@dika_xirpl', role: 'Wakil Ketua', quote: 'Semangat ngoding setiap hari.', img: 'assets/images/dika.jpeg' },
+            { name: 'Fiky', username: '@fiky_xirpl', role: 'Anggota XI RPL', quote: 'Tetap solid sampai lulus!', img: 'assets/images/fiky.jpeg' },
+            { name: 'Hendra', username: '@hendra.dev', role: 'Anggota XI RPL', quote: 'Fokus, sabar, dan eksekusi.', img: 'assets/images/hendra.jpeg' },
+            { name: 'Imam', username: '@imam_xirpl', role: 'Anggota XI RPL', quote: 'Nikmati prosesnya bareng-bareng.', img: 'assets/images/imam.jpeg' },
+            { name: 'Izzaty', username: '@izzaty_sekre', role: 'Anggota XI RPL', quote: 'Absen aman, kelas aman.', img: 'assets/images/izzaty.jpeg' },
+            { name: 'Marvel', username: '@marvel.rpl', role: 'Anggota XI RPL', quote: 'Bikin karya yang bisa dikenang.', img: 'assets/images/marvel.jpeg' },
+            { name: 'Renaldy', username: '@renaldy_rpl', role: 'Anggota XI RPL', quote: 'Tetap semangat di setiap proses.', img: 'assets/images/renaldy.jpeg' },
+            { name: 'Ibnu', username: '@ibnu_rpl', role: 'Anggota XI RPL', quote: 'Langkah kecil tetap berarti.', img: 'assets/images/ibnu.jpeg' },
+            { name: 'Rendi', username: '@rendi_xirpl', role: 'Sekretaris 1', quote: 'Bercanda boleh, nugas jalan.', img: 'assets/images/rendi.jpeg' },
+            { name: 'Ridwan', username: '@ridwan.dev', role: 'Anggota XI RPL', quote: 'Belajar dari setiap kesalahan.', img: 'assets/images/ridwan.jpeg' },
+            { name: 'Navisa', username: '@navisa_rpl', role: 'Sekretaris 2', quote: 'Catatan rapi adalah kunci.', img: 'assets/images/navisa.jpeg' },
+            { name: 'Olivia', username: '@olivia_bendahara', role: 'Bendahara 1', quote: 'Jangan lupa bayar uang kas ya!', img: 'assets/images/olivia.jpeg' },
+            { name: 'Radit', username: '@radit_xirpl', role: 'Anggota XI RPL', quote: 'Kreatif di setiap kesempatan.', img: 'assets/images/radit.jpeg' },
+            { name: 'Rafael', username: '@rafael.code', role: 'Anggota XI RPL', quote: 'Selalu ada cara buat solusi.', img: 'assets/images/rafael.jpeg' },
+            { name: 'Rahmad', username: '@rahmad_rpl', role: 'Anggota XI RPL', quote: 'RPL solid tanpa batas.', img: 'assets/images/rahmad.jpeg' },
+            { name: 'Raka', username: '@raka_dev', role: 'Anggota XI RPL', quote: 'Ngopi dulu baru debug.', img: 'assets/images/raka.jpeg' },
+            { name: 'Ressa', username: '@ressa_rpl', role: 'Anggota XI RPL', quote: 'Energi positif tiap hari.', img: 'assets/images/ressa.jpeg' },
+            { name: 'Risky', username: '@risky_xirpl', role: 'Bendahara 2', quote: 'Siap hadapi tantangan baru.', img: 'assets/images/risky.jpeg' },
+            { name: 'Sheyla', username: '@sheyla_rpl', role: 'Anggota XI RPL', quote: 'Ceria selalu bareng XI RPL.', img: 'assets/images/sheyla.jpeg' },
+            { name: 'Syaiful', username: '@syaiful_rpl', role: 'Anggota XI RPL', quote: 'Terus berkembang bersama XI RPL.', img: 'assets/images/syaiful.jpeg' }
+        ];
+
+        const defaultGalleryData = [
+            { title: 'Foto Bersama di lab ', cat: 'Momen', img: 'assets/images/kenangan1.jpeg' },
+            { title: 'Habis lomba agustussan', cat: 'Momen', img: 'assets/images/kenangan2.jpeg' },
+            { title: 'Momen Santai & Cerita', cat: 'Momen', img: 'assets/images/kenangan3.jpeg' },
+            { title: 'Foto bersama sama', cat: 'Kelas', img: 'assets/images/kenangan4.jpeg' },
+            { title: 'Foto bersama sama dikelas', cat: 'Kelas', img: 'assets/images/kenangan5.jpeg' },
+            { title: 'Foto di tumpak selo', cat: 'Momen', img: 'assets/images/kenangan6.jpeg' },
+            { title: 'Foto di mikotopia malang', cat: 'Momen', img: 'assets/images/malang.jpeg' },
+            { title: 'Hari guru', cat: 'Momen', img: 'assets/images/guru.jpeg' },
+            { title: 'Dokumentasi Project robot avoider menggunakan sensor ultra sonic', cat: 'Praktik', img: 'assets/images/project.jpeg' },
+            { title: 'Eksperimen Rangkaian Lampu menggunakan esp8266 dan relay', cat: 'Praktik', img: 'assets/images/Lampu.jpeg' },
+            { title: 'Dokumentasi Project robot avoider menggunakan sensor inflared', cat: 'Praktik', img: 'assets/images/4.jpeg' },
+            { title: 'Potret Project', cat: 'Praktik', img: 'assets/images/7.jpeg' }
+        ];
+
+        const prestasiData = [
+            { tag: 'Web Dev', title: 'Website Portofolio & Arsip Kelas XI RPL', desc: 'Kolaborasi satu kelas merancang dan membangun web arsip digital yang hangat, interaktif, dan penuh cerita bersama.', img: 'assets/images/1.jpg' },
+            { tag: 'IoT / Lab', title: 'Eksperimen Rangkaian Lampu Otomatis', desc: 'Menyelesaikan proyek praktik perangkat keras dan pengujian kontrol lampu di laboratorium RPL dengan hasil optimal.', img: 'assets/images/Lampu.jpeg' },
+    ];
+
+        let siteTexts = JSON.parse(JSON.stringify(defaultTexts));
+        let anggotaData = JSON.parse(JSON.stringify(defaultAnggotaData));
+        let galleryData = JSON.parse(JSON.stringify(defaultGalleryData));
+
+        function loadSavedData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.texts) siteTexts = { ...defaultTexts, ...parsed.texts };
+                if (Array.isArray(parsed.gallery) && parsed.gallery.length > 0) galleryData = parsed.gallery;
+                if (Array.isArray(parsed.anggota) && parsed.anggota.length > 0) anggotaData = parsed.anggota;
+            } catch (err) {
+                console.warn('Gagal memuat data localStorage:', err);
+            }
+        }
+
+        function saveDataToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    texts: siteTexts,
+                    gallery: galleryData,
+                    anggota: anggotaData
+                }));
+            } catch (err) {
+                showAdminStatus('Catatan: Ukuran foto terlalu besar untuk localStorage, gunakan path assets/images/... atau foto lebih kecil.');
+            }
+        }
+
+        // Sinkronisasi otomatis Struktur Kelas dari anggotaData
+        function renderStrukturKelas() {
+            const roleMap = [
+                { role: 'Ketua Kelas', nameId: 'org-ketua', imgId: 'org-ketua-img', color: '#1F4E3D' },
+                { role: 'Wakil Ketua', nameId: 'org-wakil', imgId: 'org-wakil-img', color: '#E8A838' },
+                { role: 'Sekretaris 1', nameId: 'org-sekretaris-1' },
+                { role: 'Sekretaris 2', nameId: 'org-sekretaris-2' },
+                { role: 'Bendahara 1', nameId: 'org-bendahara-1' },
+                { role: 'Bendahara 2', nameId: 'org-bendahara-2' }
+            ];
+
+            roleMap.forEach(item => {
+                const found = anggotaData.find(s => (s.role || '').toLowerCase() === item.role.toLowerCase());
+                const nameEl = document.getElementById(item.nameId);
+                if (nameEl) nameEl.textContent = found ? found.name : '-';
+                if (item.imgId) {
+                    const imgEl = document.getElementById(item.imgId);
+                    if (imgEl && found) {
+                        imgEl.src = found.img;
+                        imgEl.alt = found.name;
+                        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = createAvatarSVG(found.name, item.color || '#1F4E3D'); };
+                    }
+                }
+            });
+        }
+
+        function applyTextsToDOM() {
+            const h1 = document.querySelector('#home h1');
+            if (h1) h1.innerHTML = `${siteTexts.heroTitleLine1} <br><span class="italic text-terracotta">${siteTexts.heroTitleAccent}</span>`;
+            const sub = document.getElementById('hero-subtitle');
+            if (sub) sub.textContent = siteTexts.heroSubtitle;
+            const ttHandle = siteTexts.tiktokName.includes('|')
+                ? '@' + siteTexts.tiktokName.split('|')[1].trim().replace(/^@/, '')
+                : siteTexts.tiktokName;
+            const ttDesc = document.getElementById('tiktok-desc');
+            if (ttDesc) ttDesc.innerHTML = `WELCOME! 🏫SMK NEGERI PASIRIAN • <span class="font-mono font-bold text-forest">${ttHandle}</span>.`;
+            const ttName = document.getElementById('tiktok-profile-name');
+            if (ttName) ttName.textContent = siteTexts.tiktokName;
+            const ttBio = document.getElementById('tiktok-profile-bio');
+            if (ttBio) ttBio.textContent = siteTexts.tiktokBio;
+            const igInline = document.getElementById('ig-handle-inline');
+            if (igInline) igInline.textContent = siteTexts.igName;
+            const igProfileName = document.getElementById('ig-profile-name');
+            if (igProfileName) igProfileName.textContent = siteTexts.igName;
+            const igProfileBio = document.getElementById('ig-profile-bio');
+            if (igProfileBio) igProfileBio.textContent = siteTexts.igBio;
+        }
+
+        function renderPagination(containerId, currentPage, totalPages, onPage) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            if (totalPages <= 1) { container.innerHTML = ''; return; }
+            let html = `<button type="button" class="px-3.5 py-1.5 rounded-lg bg-white text-ink font-mono text-xs font-bold zine-btn" ${currentPage === 1 ? 'disabled' : ''} data-p="${currentPage - 1}">Prev</button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                const active = i === currentPage ? 'bg-forest text-paper' : 'bg-white text-ink';
+                html += `<button type="button" class="w-8 h-8 rounded-lg font-mono text-xs font-bold zine-btn ${active}" data-p="${i}">${i}</button>`;
+            }
+            html += `<button type="button" class="px-3.5 py-1.5 rounded-lg bg-white text-ink font-mono text-xs font-bold zine-btn" ${currentPage === totalPages ? 'disabled' : ''} data-p="${currentPage + 1}">Next</button>`;
+            container.innerHTML = html;
+            container.querySelectorAll('button').forEach(b => {
+                b.addEventListener('click', () => {
+                    const p = Number(b.getAttribute('data-p'));
+                    if (p >= 1 && p <= totalPages) onPage(p);
+                });
+            });
+        }
+
+        let anggotaPage = 1;
+        let searchQuery = '';
+        const anggotaPerPage = 6;
+        const avatarColors = ['#1F4E3D', '#D95D39', '#E8A838', '#334155', '#7C2D12'];
+
+        function renderAnggota() {
+            const filtered = anggotaData.filter(s =>
+                s.name.toLowerCase().includes(searchQuery) ||
+                s.username.toLowerCase().includes(searchQuery) ||
+                (s.role || '').toLowerCase().includes(searchQuery)
+            );
+            const totalPages = Math.max(1, Math.ceil(filtered.length / anggotaPerPage));
+            if (anggotaPage > totalPages) anggotaPage = 1;
+            const slice = filtered.slice((anggotaPage - 1) * anggotaPerPage, anggotaPage * anggotaPerPage);
+
+            const grid = document.getElementById('anggota-grid');
+            if (slice.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 font-mono text-sm text-ink/60 bg-stonewarm rounded-2xl border-2 border-dashed border-ink/30">Nama siswa tidak ditemukan.</div>`;
+            } else {
+                grid.innerHTML = slice.map((s) => {
+                    const realIdx = anggotaData.indexOf(s);
+                    const bg = avatarColors[realIdx % avatarColors.length];
+                    return `
+                        <button type="button" class="zine-card rounded-2xl p-4 bg-white flex items-center gap-4 text-left student-card" data-idx="${realIdx}">
+                            <div class="w-16 h-16 shrink-0 rounded-full overflow-hidden border-2 border-ink bg-stonewarm">
+                                <img src="${s.img}" alt="${s.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('${s.name}', '${bg}');">
+                            </div>
+                            <div class="min-w-0">
+                                <span class="font-mono text-[10px] font-bold text-terracotta uppercase">Absen #${String(realIdx + 1).padStart(2, '0')} • ${s.role}</span>
+                                <h3 class="font-display font-bold text-lg text-ink truncate">${s.name}</h3>
+                                <p class="font-mono text-xs text-forest font-semibold truncate">${s.username}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.student-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const idx = Number(card.getAttribute('data-idx'));
+                        const s = anggotaData[idx];
+                        const bg = avatarColors[idx % avatarColors.length];
+                        const imgEl = document.getElementById('modal-student-img');
+                        imgEl.src = s.img;
+                        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = createAvatarSVG(s.name, bg); };
+                        document.getElementById('modal-student-absen').textContent = `Absen #${String(idx + 1).padStart(2, '0')}`;
+                        document.getElementById('modal-student-name').textContent = s.name;
+                        document.getElementById('modal-student-user').textContent = s.username;
+                        document.getElementById('modal-student-role').textContent = s.role;
+                        document.getElementById('modal-student-quote').textContent = `"${s.quote}"`;
+                        const m = document.getElementById('student-modal');
+                        m.classList.remove('hidden');
+                        m.classList.add('flex');
+                    });
+                });
+            }
+
+            renderPagination('anggota-pagination', anggotaPage, totalPages, (p) => {
+                anggotaPage = p;
+                renderAnggota();
+            });
+        }
+
+        document.getElementById('search-anggota').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            anggotaPage = 1;
+            renderAnggota();
+        });
+
+        let galleryPage = 1;
+        let galleryFilter = 'Semua';
+        const galleryPerPage = 6;
+
+        function renderGallery() {
+            const filtered = galleryFilter === 'Semua' ? galleryData : galleryData.filter(g => g.cat === galleryFilter);
+            const totalPages = Math.max(1, Math.ceil(filtered.length / galleryPerPage));
+            if (galleryPage > totalPages) galleryPage = 1;
+            const slice = filtered.slice((galleryPage - 1) * galleryPerPage, galleryPage * galleryPerPage);
+
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = slice.map(g => `
+                <figure class="polaroid-card rounded-xl p-3 pb-5 cursor-pointer relative gallery-card" data-img="${g.img}" data-title="${g.title}">
+                    <div class="tape"></div>
+                    <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border-2 border-ink bg-stonewarm">
+                        <img src="${g.img}" alt="${g.title}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src=createAvatarSVG('XI RPL', '#1F4E3D', '${g.cat}');">
+                    </div>
+                    <figcaption class="mt-3 flex items-center justify-between gap-2 px-1">
+                        <span class="font-display font-bold text-base text-ink truncate">${g.title}</span>
+                        <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-stonewarm border border-ink">${g.cat}</span>
+                    </figcaption>
+                </figure>
+            `).join('');
+
+            grid.querySelectorAll('.gallery-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.getElementById('lightbox-img').src = card.getAttribute('data-img');
+                    document.getElementById('lightbox-title').textContent = card.getAttribute('data-title');
+                    const lb = document.getElementById('lightbox');
+                    lb.classList.remove('hidden');
+                    lb.classList.add('flex');
+                });
+            });
+
+            renderPagination('gallery-pagination', galleryPage, totalPages, (p) => {
+                galleryPage = p;
+                renderGallery();
+            });
+        }
+
+        document.querySelectorAll('#gallery-filters button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#gallery-filters button').forEach(b => b.classList.remove('pill-active'));
+                btn.classList.add('pill-active');
+                galleryFilter = btn.getAttribute('data-filter');
+                galleryPage = 1;
+                renderGallery();
+            });
+        });
+
+        let prestasiPage = 1;
+        const prestasiPerPage = 2;
+
+        function renderPrestasi() {
+            const totalPages = Math.ceil(prestasiData.length / prestasiPerPage);
+            const slice = prestasiData.slice((prestasiPage - 1) * prestasiPerPage, prestasiPage * prestasiPerPage);
+            document.getElementById('prestasi-grid').innerHTML = slice.map(p => `
+                <article class="zine-card rounded-2xl overflow-hidden bg-white flex flex-col">
+                    <div class="aspect-[16/9] w-full overflow-hidden border-b-2 border-ink bg-stonewarm relative">
+                        <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src=createAvatarSVG('KARYA', '#D95D39', '${p.tag}');">
+                        <span class="absolute top-3 left-3 font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-mustard text-ink border-2 border-ink shadow-zine-sm">${p.tag}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-extrabold text-xl text-ink mb-2">${p.title}</h3>
+                        <p class="text-sm text-ink/75 leading-relaxed">${p.desc}</p>
+                    </div>
+                </article>
+            `).join('');
+
+            renderPagination('prestasi-pagination', prestasiPage, totalPages, (p) => {
+                prestasiPage = p;
+                renderPrestasi();
+            });
+        }
+
+        function setupModalClose(modalId, closeBtnId) {
+            const modal = document.getElementById(modalId);
+            const btn = document.getElementById(closeBtnId);
+            if (!modal || !btn) return;
+            const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+            btn.addEventListener('click', close);
+            modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+        }
+        setupModalClose('student-modal', 'student-modal-close');
+        setupModalClose('lightbox', 'lightbox-close');
+        setupModalClose('admin-pin-modal', 'admin-pin-close');
+
+        const pinModal = document.getElementById('admin-pin-modal');
+        const pinForm = document.getElementById('admin-pin-form');
+        const emailInput = document.getElementById('admin-email-input');
+        const pinInput = document.getElementById('admin-pin-input');
+        const pinError = document.getElementById('admin-pin-error');
+        const adminPageView = document.getElementById('admin-page-view');
+        const publicMainContent = document.getElementById('public-main-content');
+        const publicFooter = document.getElementById('public-footer');
+        const floatingAdminBtn = document.getElementById('floating-admin-btn');
+        const statusMsg = document.getElementById('admin-status-msg');
+        const activeEmailEl = document.getElementById('admin-active-email');
+
+        function showAdminStatus(msg) {
+            statusMsg.textContent = msg;
+            statusMsg.classList.remove('hidden');
+        }
+
+        function openAdminPage(email) {
+            activeEmailEl.textContent = email || DEFAULT_ADMIN_EMAIL;
+            pinModal.classList.add('hidden');
+            pinModal.classList.remove('flex');
+            publicMainContent.classList.add('hidden');
+            publicFooter.classList.add('hidden');
+            floatingAdminBtn.classList.add('hidden');
+            statusMsg.classList.add('hidden');
+            populateAdminForms();
+            adminPageView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeAdminPage() {
+            adminPageView.classList.add('hidden');
+            publicMainContent.classList.remove('hidden');
+            publicFooter.classList.remove('hidden');
+            floatingAdminBtn.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPinModal() {
+            pinError.classList.add('hidden');
+            if (!emailInput.value.trim()) emailInput.value = DEFAULT_ADMIN_EMAIL;
+            pinInput.value = '';
+            pinModal.classList.remove('hidden');
+            pinModal.classList.add('flex');
+            setTimeout(() => pinInput.focus(), 50);
+        }
+
+        ['nav-admin-btn', 'mobile-admin-btn', 'floating-admin-btn', 'footer-admin-btn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('click', openPinModal);
+        });
+
+        document.getElementById('back-to-class-btn').addEventListener('click', closeAdminPage);
+
+        ('submit', (e) => {
+            e.preventDefault();
+            const enteredEmail = emailInput.value.trim().toLowerCase();
+            const enteredPass = pinInput.value;
+
+            if (enteredEmail !== ADMIN_EMAIL.toLowerCase() || enteredPass !== ADMIN_PASS) {
+                pinError.textContent = 'Email atau password salah. Akses admin ditolak.';
+                pinError.classList.remove('hidden');
+                return;
+            }
+
+            pinError.classList.add('hidden');
+            openAdminPage(emailInput.value.trim());
+        });
+
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('pill-active'));
+                btn.classList.add('pill-active');
+                const tab = btn.getAttribute('data-admin-tab');
+                document.querySelectorAll('.admin-tab-panel').forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== `admin-tab-${tab}`);
+                });
+            });
+        });
+
+        function readFileAsDataURL(file, callback) {
+            if (!file) return callback(null);
+            const reader = new FileReader();
+            reader.onload = () => callback(reader.result);
+            reader.onerror = () => callback(null);
+            reader.readAsDataURL(file);
+        }
+pinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const enteredEmail = emailInput.value.trim().toLowerCase();
+            const enteredPass = pinInput.value;
+
+            if (enteredEmail !== DEFAULT_ADMIN_EMAIL.toLowerCase() || enteredPass !== DEFAULT_ADMIN_PASS) {
+                pinError.textContent = 'Email atau password salah. Akses admin ditolak.';
+                pinError.classList.remove('hidden');
+                return;
+            }
+
+            pinError.classList.add('hidden');
+            openAdminPage(emailInput.value.trim());
+        });
+        
+        function populateAdminForms() {
+            document.getElementById('edit-hero-title').value = `${siteTexts.heroTitleLine1} ${siteTexts.heroTitleAccent}`.trim();
+            document.getElementById('edit-hero-subtitle').value = siteTexts.heroSubtitle;
+            document.getElementById('edit-tiktok-name').value = siteTexts.tiktokName;
+            document.getElementById('edit-tiktok-bio').value = siteTexts.tiktokBio;
+            document.getElementById('edit-ig-name').value = siteTexts.igName;
+            document.getElementById('edit-ig-bio').value = siteTexts.igBio;
+            renderAdminGalleryList();
+            renderAdminStudentList();
+        }
+
+        document.getElementById('admin-text-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullTitle = document.getElementById('edit-hero-title').value.trim() || 'Buku Kenangan Kelas XI RPL';
+            const words = fullTitle.split(' ');
+            if (words.length >= 2) {
+                siteTexts.heroTitleAccent = words.slice(-2).join(' ');
+                siteTexts.heroTitleLine1 = words.slice(0, -2).join(' ') || 'Buku Kenangan';
+            } else {
+                siteTexts.heroTitleLine1 = fullTitle;
+                siteTexts.heroTitleAccent = '';
+            }
+            siteTexts.heroSubtitle = document.getElementById('edit-hero-subtitle').value.trim();
+            siteTexts.tiktokName = document.getElementById('edit-tiktok-name').value.trim() || 'XI.ERPEEL | xi.cellencerpl';
+            siteTexts.tiktokBio = document.getElementById('edit-tiktok-bio').value.trim();
+            siteTexts.igName = document.getElementById('edit-ig-name').value.trim() || '@xi.cellencerpl';
+            siteTexts.igBio = document.getElementById('edit-ig-bio').value.trim();
+
+            applyTextsToDOM();
+            saveDataToStorage();
+            showAdminStatus('Perubahan teks berhasil disimpan!');
+        });
+
+        const galleryForm = document.getElementById('admin-gallery-form');
+        const galleryEditIndex = document.getElementById('edit-gallery-index');
+        const galleryHeading = document.getElementById('gallery-form-heading');
+        const galleryCancelEdit = document.getElementById('gallery-cancel-edit');
+
+        function resetGalleryForm() {
+            galleryEditIndex.value = '';
+            galleryHeading.textContent = 'Tambah Foto ke Galeri';
+            galleryCancelEdit.classList.add('hidden');
+            galleryForm.reset();
+        }
+        galleryCancelEdit.addEventListener('click', resetGalleryForm);
+
+        galleryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('edit-gallery-title').value.trim();
+            const cat = document.getElementById('edit-gallery-cat').value;
+            const pathVal = document.getElementById('edit-gallery-path').value.trim();
+            const fileInput = document.getElementById('edit-gallery-file');
+            const editIdx = galleryEditIndex.value;
+
+            readFileAsDataURL(fileInput.files[0], (dataUrl) => {
+                const existingImg = editIdx !== '' && galleryData[Number(editIdx)] ? galleryData[Number(editIdx)].img : 'assets/images/kenangan1.jpeg';
+                const finalImg = dataUrl || pathVal || existingImg;
+
+                if (editIdx !== '') {
+                    galleryData[Number(editIdx)] = { title, cat, img: finalImg };
+                    showAdminStatus('Foto galeri berhasil diperbarui!');
+                } else {
+                    galleryData.unshift({ title, cat, img: finalImg });
+                    showAdminStatus('Foto baru berhasil ditambahkan ke galeri!');
+                }
+
+                saveDataToStorage();
+                renderGallery();
+                renderAdminGalleryList();
+                resetGalleryForm();
+            });
+        });
+
+        function renderAdminGalleryList() {
+            const list = document.getElementById('admin-gallery-list');
+            document.getElementById('admin-gallery-count').textContent = galleryData.length;
+            list.innerHTML = galleryData.map((g, idx) => `
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border-2 border-ink">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${g.img}" alt="${g.title}" class="w-12 h-12 rounded-lg object-cover border border-ink shrink-0" onerror="this.onerror=null; this.src=createAvatarSVG('XI RPL', '#1F4E3D');">
+                        <div class="min-w-0">
+                            <p class="font-display font-bold text-sm text-ink truncate">${g.title}</p>
+                            <span class="font-mono text-[10px] font-bold uppercase text-terracotta">${g.cat}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-g-edit="${idx}" class="px-2.5 py-1 rounded bg-mustard border border-ink font-mono text-[10px] font-bold">Edit</button>
+                        <button type="button" data-g-del="${idx}" class="px-2.5 py-1 rounded bg-terracotta text-paper border border-ink font-mono text-[10px] font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+
+            list.querySelectorAll('[data-g-edit]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-g-edit'));
+                    const item = galleryData[idx];
+                    galleryEditIndex.value = String(idx);
+                    document.getElementById('edit-gallery-title').value = item.title;
+                    document.getElementById('edit-gallery-cat').value = item.cat;
+                    document.getElementById('edit-gallery-path').value = item.img.startsWith('data:') ? '' : item.img;
+                    document.getElementById('edit-gallery-file').value = '';
+                    galleryHeading.textContent = `Edit Foto #${idx + 1}`;
+                    galleryCancelEdit.classList.remove('hidden');
+                });
+            });
+
+            list.querySelectorAll('[data-g-del]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-g-del'));
+                    galleryData.splice(idx, 1);
+                    saveDataToStorage();
+                    renderGallery();
+                    renderAdminGalleryList();
+                    showAdminStatus('Foto galeri berhasil dihapus.');
+                });
+            });
+        }
+
+        // Edit Nama, Username, Jabatan (Ketua/Wakil/Sekretaris/Bendahara), Foto & Bio Siswa
+        function renderAdminStudentList() {
+            const list = document.getElementById('admin-student-list');
+            list.innerHTML = anggotaData.map((s, idx) => `
+                <div class="p-3 rounded-xl bg-white border-2 border-ink space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${s.img}" alt="${s.name}" class="w-10 h-10 rounded-full object-cover border border-ink" onerror="this.onerror=null; this.src=createAvatarSVG('${s.name}', '#1F4E3D');">
+                            <div>
+                                <p class="font-display font-bold text-sm text-ink">${s.name}</p>
+                                <p class="font-mono text-[10px] text-forest">${s.username}</p>
+                            </div>
+                        </div>
+                        <span class="font-mono text-[10px] font-bold text-ink/60">#${String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" data-s-name="${idx}" value="${s.name.replace(/"/g, '&quot;')}" placeholder="Nama siswa" class="w-full px-3 py-1.5 rounded-lg bg-paper border border-ink text-xs font-bold">
+                        <input type="text" data-s-user="${idx}" value="${s.username.replace(/"/g, '&quot;')}" placeholder="@username" class="w-full px-3 py-1.5 rounded-lg bg-paper border border-ink font-mono text-xs">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[10px] font-bold uppercase text-terracotta mb-1">Jabatan di Struktur Kelas</label>
+                        <select data-s-role="${idx}" class="w-full px-3 py-1.5 rounded-lg bg-stonewarm border border-ink text-xs font-bold">
+                            ${ROLE_OPTIONS.map(r => `
+                                <option value="${r}" ${(s.role || 'Anggota XI RPL').toLowerCase() === r.toLowerCase() ? 'selected' : ''}>${r}</option>
+                            `).join('')}
+                        </select>
+                    </div>
+                    <input type="text" data-s-quote="${idx}" value="${s.quote.replace(/"/g, '&quot;')}" placeholder="Bio / quote siswa" class="w-full px-3 py-1.5 rounded-lg bg-paper border border-ink text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" data-s-path="${idx}" value="${s.img.startsWith('data:') ? '' : s.img}" placeholder="assets/images/..." class="w-full px-2.5 py-1.5 rounded-lg bg-paper border border-ink font-mono text-[11px]">
+                        <input type="file" data-s-file="${idx}" accept="image/*" class="w-full px-2 py-1 rounded-lg bg-paper border border-ink font-mono text-[10px]">
+                    </div>
+                    <button type="button" data-s-save="${idx}" class="px-3 py-1 rounded-lg bg-forest text-paper font-mono text-[10px] font-bold zine-btn">
+                        Simpan Siswa
+                    </button>
+                </div>
+            `).join('');
+
+            list.querySelectorAll('[data-s-save]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-s-save'));
+                    const nameEl = list.querySelector(`[data-s-name="${idx}"]`);
+                    const userEl = list.querySelector(`[data-s-user="${idx}"]`);
+                    const roleEl = list.querySelector(`[data-s-role="${idx}"]`);
+                    const quoteEl = list.querySelector(`[data-s-quote="${idx}"]`);
+                    const pathEl = list.querySelector(`[data-s-path="${idx}"]`);
+                    const fileEl = list.querySelector(`[data-s-file="${idx}"]`);
+
+                    readFileAsDataURL(fileEl.files[0], (dataUrl) => {
+                        const newRole = roleEl.value;
+                        // Jika diberi jabatan pengurus, pindahkan dari siswa lain agar tidak ganda
+                        if (newRole !== 'Anggota XI RPL') {
+                            anggotaData.forEach((m, i) => {
+                                if (i !== idx && (m.role || '').toLowerCase() === newRole.toLowerCase()) {
+                                    m.role = 'Anggota XI RPL';
+                                }
+                            });
+                        }
+
+                        anggotaData[idx].name = nameEl.value.trim() || anggotaData[idx].name;
+                        anggotaData[idx].username = userEl.value.trim() || anggotaData[idx].username;
+                        anggotaData[idx].role = newRole;
+                        anggotaData[idx].quote = quoteEl.value.trim() || anggotaData[idx].quote;
+                        if (dataUrl) {
+                            anggotaData[idx].img = dataUrl;
+                        } else if (pathEl.value.trim()) {
+                            anggotaData[idx].img = pathEl.value.trim();
+                        }
+
+                        saveDataToStorage();
+                        renderStrukturKelas();
+                        renderAnggota();
+                        renderAdminStudentList();
+                        showAdminStatus(`Data ${anggotaData[idx].name} (${newRole}) tersimpan & Struktur Kelas otomatis diperbarui!`);
+                    });
+                });
+            });
+        }
+
+        document.getElementById('admin-reset-btn').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            siteTexts = JSON.parse(JSON.stringify(defaultTexts));
+            anggotaData = JSON.parse(JSON.stringify(defaultAnggotaData));
+            galleryData = JSON.parse(JSON.stringify(defaultGalleryData));
+            applyTextsToDOM();
+            renderStrukturKelas();
+            renderAnggota();
+            renderGallery();
+            populateAdminForms();
+            showAdminStatus('Semua data telah dikembalikan ke pengaturan default.');
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Inisialisasi Semua Bagian
+        loadSavedData();
+        applyTextsToDOM();
+        renderStrukturKelas();
+        renderAnggota();
+        renderGallery();
+        renderPrestasi();
+    </script>
+</body>
+</html>
